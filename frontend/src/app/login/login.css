@@ -1,0 +1,160 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, #d9e7ff 0, transparent 35%),
+    radial-gradient(circle at bottom right, #c9ddff 0, transparent 35%),
+    #f4f7fc;
+}
+
+.welcome-section {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.welcome-section h1 {
+  color: #12386d;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.welcome-line {
+  width: 150px;
+  height: 3px;
+  background: #7198d4;
+  margin: 20px auto 0;
+  border-radius: 10px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(24, 60, 110, 0.16);
+}
+
+.login-header {
+  background: #173b70;
+  padding: 20px;
+  text-align: center;
+}
+
+.login-header h2 {
+  color: #fff;
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.login-form {
+  padding: 32px 42px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  color: #12386d;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #c5d2e5;
+  border-radius: 10px;
+  padding: 0 15px;
+  height: 65px;
+  transition: 0.2s;
+}
+
+.input-box:focus-within {
+  border-color: #173b70;
+  box-shadow: 0 0 0 3px rgba(23, 59, 112, 0.08);
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  color: #243b5a;
+  background: transparent;
+}
+
+.input-box input::placeholder {
+  color: #8798b1;
+}
+
+button {
+  width: 100%;
+  height: 65px;
+  margin-top: 5px;
+  background: #173b70;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #24538f;
+}
+
+button:disabled {
+  background: #8195b2;
+  cursor: not-allowed;
+}
+
+.message {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.message.success {
+  color: #198754;
+}
+
+.message.error {
+  color: #dc3545;
+}
+
+@media (max-width: 600px) {
+  .welcome-section h1 {
+    font-size: 25px;
+  }
+
+  .login-form {
+    padding: 25px 20px;
+  }
+
+  .login-header h2 {
+    font-size: 25px;
+  }
+}
