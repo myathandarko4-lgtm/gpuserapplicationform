@@ -1,0 +1,224 @@
+<div class="entry-container">
+  <div class="entry-card">
+    <h2 class="form-title">New Global User Entry</h2>
+
+    <form [formGroup]="entryForm" (ngSubmit)="onSave()" novalidate>
+      <div class="form-grid">
+        <!-- 1. Name -->
+        <div class="form-group">
+          <label for="name">Name <span class="required">*</span></label>
+          <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
+          <small class="error-msg" *ngIf="hasError('name', 'required')">Name is required.</small>
+          <small class="error-msg" *ngIf="hasError('name', 'maxlength')"
+            >Name cannot exceed 150 characters.</small
+          >
+        </div>
+
+        <!-- 2. Client IP (IPv4) -->
+        <div class="form-group">
+          <label for="clientIp">Client IP <span class="required">*</span></label>
+          <input
+            id="clientIp"
+            type="text"
+            formControlName="clientIp"
+            placeholder="e.g. 192.168.1.10"
+          />
+          <small class="error-msg" *ngIf="hasError('clientIp', 'required')"
+            >Client IP is required.</small
+          >
+          <small class="error-msg" *ngIf="hasError('clientIp', 'pattern')"
+            >Please enter a valid IPv4 address.</small
+          >
+          <small class="error-msg" *ngIf="hasError('clientIp', 'maxlength')"
+            >Client IP cannot exceed 45 characters.</small
+          >
+        </div>
+
+        <!-- 3. Position -->
+        <div class="form-group">
+          <label for="positionId">Position <span class="required">*</span></label>
+          <select id="positionId" formControlName="positionId">
+            <option [ngValue]="null">-- Select Position --</option>
+            <option *ngFor="let item of positions" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('positionId', 'required')"
+            >Position is required.</small
+          >
+        </div>
+
+        <!-- 4. Staff ID -->
+        <div class="form-group">
+          <label for="staffId">Staff ID <span class="required">*</span></label>
+          <input
+            id="staffId"
+            type="text"
+            formControlName="staffId"
+            placeholder="Enter unique Staff ID"
+          />
+          <small class="error-msg" *ngIf="hasError('staffId', 'required')"
+            >Staff ID is required.</small
+          >
+          <small class="error-msg" *ngIf="hasError('staffId', 'maxlength')"
+            >Staff ID cannot exceed 50 characters.</small
+          >
+          <small class="error-msg" *ngIf="hasError('staffId', 'duplicate')"
+            >Staff ID already exists.</small
+          >
+        </div>
+
+        <!-- 5. Department -->
+        <div class="form-group">
+          <label for="departmentId">Department <span class="required">*</span></label>
+          <select id="departmentId" formControlName="departmentId">
+            <option [ngValue]="null">-- Select Department --</option>
+            <option *ngFor="let item of departments" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('departmentId', 'required')"
+            >Department is required.</small
+          >
+        </div>
+
+        <!-- 6. Application -->
+        <div class="form-group">
+          <label for="applicationId">Application <span class="required">*</span></label>
+          <select id="applicationId" formControlName="applicationId">
+            <option [ngValue]="null">-- Select Application --</option>
+            <option *ngFor="let item of applications" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('applicationId', 'required')"
+            >Application is required.</small
+          >
+        </div>
+
+        <!-- 7. Environment -->
+        <div class="form-group">
+          <label for="environmentId">Environment <span class="required">*</span></label>
+          <select id="environmentId" formControlName="environmentId">
+            <option [ngValue]="null">-- Select Environment --</option>
+            <option *ngFor="let item of environments" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('environmentId', 'required')"
+            >Environment is required.</small
+          >
+        </div>
+
+        <!-- 8. Duration Type -->
+        <div class="form-group">
+          <label for="durationTypeId">Duration Type <span class="required">*</span></label>
+          <select id="durationTypeId" formControlName="durationTypeId">
+            <option *ngFor="let item of durationTypes" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('durationTypeId', 'required')"
+            >Duration Type is required.</small
+          >
+        </div>
+
+        <!-- 9. User Type -->
+        <div class="form-group">
+          <label for="userTypeId">User Type <span class="required">*</span></label>
+          <select id="userTypeId" formControlName="userTypeId">
+            <option *ngFor="let item of userTypes" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('userTypeId', 'required')"
+            >User Type is required.</small
+          >
+        </div>
+
+        <!-- 10. Email -->
+        <div class="form-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input id="email" type="email" formControlName="email" placeholder="user@example.com" />
+          <small class="error-msg" *ngIf="hasError('email', 'required')">Email is required.</small>
+          <small class="error-msg" *ngIf="hasError('email', 'email')"
+            >Please enter a valid email address.</small
+          >
+          <small class="error-msg" *ngIf="hasError('email', 'maxlength')"
+            >Email cannot exceed 150 characters.</small
+          >
+        </div>
+
+        <!-- 11. Active Status -->
+        <div class="form-group">
+          <label for="activeStatusId">Active Status <span class="required">*</span></label>
+          <select id="activeStatusId" formControlName="activeStatusId">
+            <option *ngFor="let item of activeStatuses" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <small class="error-msg" *ngIf="hasError('activeStatusId', 'required')"
+            >Active Status is required.</small
+          >
+        </div>
+
+        <!-- 12. Start Date -->
+        <div class="form-group">
+          <label for="startDate">Start Date <span class="required">*</span></label>
+          <input id="startDate" type="date" formControlName="startDate" />
+          <small class="error-msg" *ngIf="hasError('startDate', 'required')"
+            >Start Date is required.</small
+          >
+        </div>
+
+        <!-- 13. End Date (Required when Duration Type = Temporary) -->
+        <div class="form-group">
+          <label for="endDate">
+            End Date <span class="required" *ngIf="isTemporary">*</span>
+          </label>
+          <input
+            id="endDate"
+            type="date"
+            formControlName="endDate"
+            [attr.disabled]="!isTemporary ? true : null"
+          />
+          <small class="error-msg" *ngIf="hasError('endDate', 'required')">
+            End Date is required when Duration Type is Temporary.
+          </small>
+          <small
+            class="error-msg"
+            *ngIf="(entryForm.touched || isSubmitting) && entryForm.hasError('endDateBeforeStart')"
+          >
+            End Date cannot be earlier than Start Date.
+          </small>
+        </div>
+
+        <!-- 14. Dept Head Approve -->
+        <div class="form-group">
+          <label for="deptHeadApprove">Dept Head Approve <span class="required">*</span></label>
+          <input
+            id="deptHeadApprove"
+            type="text"
+            formControlName="deptHeadApprove"
+            placeholder="Approver name / status"
+          />
+          <small class="error-msg" *ngIf="hasError('deptHeadApprove', 'required')"
+            >Dept Head Approve is required.</small
+          >
+          <small class="error-msg" *ngIf="hasError('deptHeadApprove', 'maxlength')"
+            >Dept Head Approve cannot exceed 150 characters.</small
+          >
+        </div>
+
+        <!-- 15. IT Head Approve -->
+        <div class="form-group">
+          <label for="itHeadApprove">IT Head Approve <span class="required">*</span></label>
+          <input
+            id="itHeadApprove"
+            type="text"
+            formControlName="itHeadApprove"
+            placeholder="Approver name / status"
+          />
+          <small class="error-msg" *ngIf="hasError('itHeadApprove', 'required')"
+            >IT Head Approve is required.</small
+          >
+          <small class="error-msg" *ngIf="hasError('itHeadApprove', 'maxlength')"
+            >IT Head Approve cannot exceed 150 characters.</small
+          >
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn btn-save" [disabled]="isSubmitting">Save</button>
+        <button type="button" class="btn btn-close" (click)="onClose()">Close</button>
+        <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
