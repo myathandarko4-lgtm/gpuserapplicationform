@@ -1,0 +1,67 @@
+
+<div class="login-page">
+
+  <div class="welcome-section">
+    <h1>Welcome to Global User Protect Form</h1>
+    <div class="welcome-line"></div>
+  </div>
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <h2>Login</h2>
+    </div>
+
+    <div class="login-form">
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-box">
+            <input
+              id="username"
+              type="text"
+              name="username"
+              [(ngModel)]="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+              [disabled]="loading"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-box">
+            <input
+              id="password"
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              [disabled]="loading"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="loading || !loginForm.valid">
+          {{ loading ? 'PLEASE WAIT...' : 'ENTER' }}
+        </button>
+
+        <p
+          *ngIf="message"
+          class="message"
+          [class.error]="isError"
+          [class.success]="!isError">
+          {{ message }}
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>

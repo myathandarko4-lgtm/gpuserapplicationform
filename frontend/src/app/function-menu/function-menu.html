@@ -1,0 +1,60 @@
+
+<div class="menu-page">
+
+  <div class="menu-header">
+    <h1>Global User Protect Form</h1>
+    <div class="welcome-line"></div>
+    <h2>Function Menu</h2>
+    <p>Please select your function</p>
+  </div>
+
+  <div class="menu-card">
+
+    <div class="menu-grid">
+
+      <!-- ENTRY BUTTON -->
+      <button class="menu-button"
+              type="button"
+              (click)="goToEntry()">
+        <i class="bi bi-file-earmark-plus menu-icon"></i>
+        <span>ENTRY</span>
+        <small>New User Entry</small>
+      </button>
+
+      <!-- VIEW BUTTON -->
+      <button class="menu-button"
+              type="button"
+              (click)="goToView()">
+        <i class="bi bi-folder2-open menu-icon"></i>
+        <span>VIEW</span>
+        <small>View User List</small>
+      </button>
+
+      <!-- EDIT BUTTON -->
+      <button class="menu-button"
+              type="button"
+              (click)="goToEdit()">
+        <i class="bi bi-pencil-square menu-icon"></i>
+        <span>EDIT</span>
+        <small>Edit User Details</small>
+      </button>
+
+      <!-- EXIT BUTTON -->
+      <button class="menu-button exit-button"
+              type="button"
+              (click)="logout()">
+        <i class="bi bi-box-arrow-right menu-icon"></i>
+        <span>EXIT</span>
+        <small>Logout</small>
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="menu-footer">
+    <span>Global User Protect System</span>
+    <span>Version 1.0</span>
+  </div>
+
+</div>
