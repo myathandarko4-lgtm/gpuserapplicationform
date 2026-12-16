@@ -126,7 +126,7 @@
   border-color: #dc7777;
 }
 
-/* FOOTER */
+/* FOOTER
 .menu-footer {
   width: 100%;
   max-width: 650px;
@@ -135,7 +135,7 @@
   margin-top: 22px;
   color: #64748b;
   font-size: 13px;
-}
+} */
 
 /* MOBILE RESPONSIVE */
 @media (max-width: 600px) {
