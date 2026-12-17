@@ -1,0 +1,239 @@
+<div class="edit-container">
+
+  <header class="header">
+
+    <div>
+
+      <h1>Global Protect User Management</h1>
+
+      <p>Global Protect User Application System</p>
+
+    </div>
+
+  </header>
+
+  <main class="content">
+
+    <div class="page-title">
+
+      <div>
+
+        <h2>Edit GP User</h2>
+
+        <p>Update Global Protect user information</p>
+
+      </div>
+
+    </div>
+
+    @if (errorMessage) {
+
+      <p class="error-message">{{ errorMessage }}</p>
+
+    }
+
+    @if (successMessage) {
+
+      <p class="success-message">{{ successMessage }}</p>
+
+    }
+
+    @if (user.id) {
+
+      <form (ngSubmit)="updateUser()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>Name</label>
+
+            <input type="text" name="name"
+
+              [(ngModel)]="user.name" required />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Client IP</label>
+
+            <input type="text" name="clientIp"
+
+              [(ngModel)]="user.clientIp" required />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Position</label>
+
+            <input type="text"
+
+              [value]="user.position?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Staff ID</label>
+
+            <input type="text" name="staffId"
+
+              [(ngModel)]="user.staffId" readonly />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Department</label>
+
+            <input type="text"
+
+              [value]="user.department?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Application</label>
+
+            <input type="text"
+
+              [value]="user.application?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Environment</label>
+
+            <input type="text"
+
+              [value]="user.environment?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Duration Type</label>
+
+            <input type="text"
+
+              [value]="user.durationType?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>User Type</label>
+
+            <input type="text"
+
+              [value]="user.userType?.name || ''" disabled />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Email</label>
+
+            <input type="email" name="email"
+
+              [(ngModel)]="user.email" required />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Active Status</label>
+
+            <select name="activeStatus"
+
+              [(ngModel)]="user.activeStatus.id" required>
+
+              @for (status of activeStatuses; track status.id) {
+
+                <option [ngValue]="status.id">
+
+                  {{ status.name }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Start Date</label>
+
+            <input type="date" name="startDate"
+
+              [(ngModel)]="user.startDate" />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>End Date</label>
+
+            <input type="date" name="endDate"
+
+              [(ngModel)]="user.endDate" />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Dept Head Approve</label>
+
+            <input type="text" name="deptHeadApprove"
+
+              [(ngModel)]="user.deptHeadApprove" />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>IT Head Approve</label>
+
+            <input type="text" name="itHeadApprove"
+
+              [(ngModel)]="user.itHeadApprove" />
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button type="submit" class="save-btn">
+
+            Save Changes
+
+          </button>
+
+          <button type="button" class="cancel-btn"
+
+            (click)="cancel()">
+
+            Cancel
+
+          </button>
+
+        </div>
+
+      </form>
+
+    } @else if (!errorMessage) {
+
+      <p>Loading user information...</p>
+
+    }
+
+  </main>
+
+</div>
