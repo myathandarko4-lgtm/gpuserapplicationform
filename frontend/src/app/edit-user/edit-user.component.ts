@@ -36,6 +36,7 @@ export class EditUserComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
   isLoading = true;
+  isSaving = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -74,9 +75,23 @@ export class EditUserComponent implements OnInit {
     });
   }
 
+  // Update: Save and stay on Edit Form
   updateUser(): void {
+    this.saveUser(false);
+  }
+
+  // View: Save and open GP User List
+  view(): void {
+    this.saveUser(true);
+  }
+
+  private saveUser(goToList: boolean): void {
     this.errorMessage = '';
     this.successMessage = '';
+
+    if (this.isSaving) {
+      return;
+    }
 
     if (!this.user.activeStatus?.id) {
       this.errorMessage = 'Please select Active Status.';
@@ -90,24 +105,36 @@ export class EditUserComponent implements OnInit {
       }
     };
 
+    this.isSaving = true;
+
     this.gpUserService.updateUser(this.userId, updatedUser).subscribe({
       next: () => {
-        this.successMessage = 'User updated successfully!';
-        this.cdr.detectChanges();
+        this.isSaving = false;
 
-        setTimeout(() => {
+        if (goToList) {
           this.router.navigate(['/']);
-        }, 1000);
+        } else {
+          this.successMessage = 'User updated successfully!';
+        }
+
+        this.cdr.detectChanges();
       },
       error: (error) => {
         console.error('Update error:', error);
+        this.isSaving = false;
         this.errorMessage = 'Failed to update user.';
         this.cdr.detectChanges();
       }
     });
   }
 
+  // Close: Return to Function Page
+  close(): void {
+    this.router.navigate(['/home']);
+  }
+
+  // Cancel: Return to Login
   cancel(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/login']);
   }
 }

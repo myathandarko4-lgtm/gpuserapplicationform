@@ -86,7 +86,7 @@ export class App implements OnInit, OnDestroy {
       error: (error) => {
         console.error('Search error:', error);
         this.users.set([]);
-        this.errorMessage.set('User not found or search failed.');
+        this.errorMessage.set('No record for this Staff ID');
       }
     });
   }

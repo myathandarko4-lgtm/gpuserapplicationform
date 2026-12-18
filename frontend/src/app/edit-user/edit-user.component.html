@@ -38,7 +38,11 @@
 
     }
 
-    @if (user.id) {
+    @if (isLoading) {
+
+      <p>Loading user information...</p>
+
+    } @else if (user.id) {
 
       <form (ngSubmit)="updateUser()">
 
@@ -210,9 +214,27 @@
 
         <div class="form-actions">
 
-          <button type="submit" class="save-btn">
+          <button type="submit" class="save-btn"
 
-            Save Changes
+            [disabled]="isSaving">
+
+            {{ isSaving ? 'Saving...' : 'Update' }}
+
+          </button>
+
+          <button type="button" class="view-btn"
+
+            (click)="view()" [disabled]="isSaving">
+
+            View
+
+          </button>
+
+          <button type="button" class="close-btn"
+
+            (click)="close()">
+
+            Close
 
           </button>
 
@@ -228,12 +250,8 @@
 
       </form>
 
-    } @else if (!errorMessage) {
-
-      <p>Loading user information...</p>
-
     }
 
   </main>
 
-</div>
+</div> 
